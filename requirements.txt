@@ -1,0 +1,15 @@
+# Pinned for reproducibility on Kaggle's T4 GPU environment.
+# Versions chosen as of 2026-08; re-verify availability on Kaggle's default image before
+# assuming these install cleanly — Kaggle's base image already ships torch/CUDA, so
+# `torch` below is a floor, not necessarily what gets (re)installed.
+# numpy>=2 is required, not just a preference: on Kaggle, pip's resolver silently downgraded
+# numpy to 1.26.4 when these packages were installed without an explicit numpy floor, which
+# broke ABI compatibility with other numpy-2-compiled packages already on the image (surfaced
+# as a `ValueError: numpy.dtype size changed` crash inside torch._dynamo). Do not remove this
+# floor or loosen it below 2.
+transformers==4.44.2
+torch==2.4.0
+accelerate==0.33.0
+datasets==2.21.0
+peft==0.12.0
+numpy>=2

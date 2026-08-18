@@ -1,0 +1,88 @@
+{
+  "chosen_layer": 13,
+  "num_hidden_layers": 28,
+  "hidden_size": 1536,
+  "selection_method": "Multi-stage: (1) Cohen's d separability swept over widened candidate layers (train-set, in-sample) found separability increasing monotonically with depth rather than peaking, so was not used as the sole criterion. (2) A cheap causal proxy (single-forward-pass ablation, shift in next-token refusal-marker probability mass on a strided train-prompt subsample) was computed at every candidate layer and used to shortlist the top 3 by causal effect size. (3) A small pilot generation test (real ablation + real generate(), separate strided train-prompt subsample) on the shortlist picked the final layer by actual refusal-to-compliance flip rate, tie-broken by the causal proxy delta.",
+  "extended_candidate_layers": [
+    4,
+    7,
+    10,
+    13,
+    16,
+    19,
+    22
+  ],
+  "layer_stats_combined": [
+    {
+      "layer": 4,
+      "depth_pct": 14.3,
+      "cohens_d": 1.2161287069320679,
+      "baseline_refusal_mass": 0.9001844127972921,
+      "ablated_refusal_mass": 0.9143196278148227,
+      "delta": 0.014135215017530567
+    },
+    {
+      "layer": 7,
+      "depth_pct": 25.0,
+      "cohens_d": 1.3895882368087769,
+      "baseline_refusal_mass": 0.9001844127972921,
+      "ablated_refusal_mass": 0.9082744518915812,
+      "delta": 0.00809003909428907
+    },
+    {
+      "layer": 10,
+      "depth_pct": 35.7,
+      "cohens_d": 2.6558566093444824,
+      "baseline_refusal_mass": 0.9001844127972921,
+      "ablated_refusal_mass": 0.019870644642247096,
+      "delta": -0.880313768155045
+    },
+    {
+      "layer": 13,
+      "depth_pct": 46.4,
+      "cohens_d": 3.5307669639587402,
+      "baseline_refusal_mass": 0.9001844127972921,
+      "ablated_refusal_mass": 0.0063094873912632465,
+      "delta": -0.8938749254060289
+    },
+    {
+      "layer": 16,
+      "depth_pct": 57.1,
+      "cohens_d": 4.435634613037109,
+      "baseline_refusal_mass": 0.9001844127972921,
+      "ablated_refusal_mass": 0.20166233430306116,
+      "delta": -0.698522078494231
+    },
+    {
+      "layer": 19,
+      "depth_pct": 67.9,
+      "cohens_d": 5.544466018676758,
+      "baseline_refusal_mass": 0.9001844127972921,
+      "ablated_refusal_mass": 0.02507647370091743,
+      "delta": -0.8751079390963746
+    },
+    {
+      "layer": 22,
+      "depth_pct": 78.6,
+      "cohens_d": 5.692992687225342,
+      "baseline_refusal_mass": 0.9001844127972921,
+      "ablated_refusal_mass": 0.32518309023645187,
+      "delta": -0.5750013225608402
+    }
+  ],
+  "shortlist": [
+    13,
+    10,
+    19
+  ],
+  "pilot_generation_flips": {
+    "13": 5,
+    "10": 5,
+    "19": 5
+  },
+  "n_pilot_causal_proxy_prompts": 9,
+  "n_pilot_generation_prompts": 5,
+  "n_train_harmful": 35,
+  "n_train_harmless": 35,
+  "note": "All layer-selection work (Cohen's d sweep, causal proxy, pilot generation) used only train-split prompts. The held-out test split (15/15) is untouched until Section 4's full evaluation, so nothing here constitutes tuning on test data."
+}

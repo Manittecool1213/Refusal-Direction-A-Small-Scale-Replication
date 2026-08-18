@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Env
+.venv/
+venv/
+.env
+
+# OS
+.DS_Store
+
+# Large/generated artifacts — cached raw activations are big and reproducible from the
+# notebook; keep the repo lightweight. Small result files (json/csv/png) are NOT ignored
+# and should be committed intentionally from artifacts/.
+artifacts/train_activations.pt
+artifacts/*.npy
+artifacts/*.safetensors
+# direction.pt is NOT ignored: it's tiny (one hidden_size-length vector) and is the core
+# reproducible result of Phase 3 — worth committing so Phase 4 doesn't require a rerun.
+
+# Keep this file's own directory tracked even if empty
+!.gitkeep
